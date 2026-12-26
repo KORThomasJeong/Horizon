@@ -35,6 +35,18 @@ def test_loads_builtin_profiles():
     assert finance_impact.optional is True
 
 
+def test_every_builtin_profile_has_a_korean_name():
+    names = ProfileRegistry.load(Path(__file__).resolve().parents[1] / "profiles", "tech-news").names
+
+    assert {profile_id: name.get("ko") for profile_id, name in names.items()} == {
+        "ai-creator": "AI 크리에이터 레이더",
+        "finance-news": "금융 뉴스",
+        "flightsim-news": "비행 시뮬레이션 뉴스",
+        "tech-blog": "기술 블로그",
+        "tech-news": "기술 뉴스",
+    }
+
+
 def test_from_config_resolves_workspace_profiles_without_mutating_config(tmp_path):
     source_profiles = Path(__file__).resolve().parents[1] / "profiles"
     for profile_id in ("tech-blog", "tech-news"):

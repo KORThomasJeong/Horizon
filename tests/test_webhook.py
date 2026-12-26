@@ -1340,6 +1340,29 @@ class TestSendDailySummary:
         ]
         del os.environ[_TEST_URL_ENV]
 
+    def test_korean_message_titles_are_localized(self):
+        """Every delivery mode uses Korean message titles for lang='ko'."""
+        os.environ[_TEST_URL_ENV] = _TEST_URL
+
+        def first_title(**config_kwargs):
+            notifier = WebhookNotifier(
+                WebhookConfig(enabled=True, url_env=_TEST_URL_ENV, **config_kwargs)
+            )
+            messages = notifier.build_daily_summary_messages(
+                summary="# 요약",
+                important_items=[_make_item()],
+                all_items_count=10,
+                date="2026-04-24",
+                lang="ko",
+                summarizer=DailySummarizer(),
+            )
+            return messages[0]["message_title"]
+
+        assert first_title() == "Horizon 2026-04-24 데일리"
+        assert first_title(delivery="summary_and_items") == "Horizon 2026-04-24 한눈에 보기"
+        assert first_title(platform="feishu", layout="collapsible") == "Horizon 2026-04-24 접이식 데일리"
+        del os.environ[_TEST_URL_ENV]
+
     def test_russian_feishu_collapsible_card_is_localized(self):
         """Feishu collapsible card header and overview use Russian labels."""
         os.environ[_TEST_URL_ENV] = _TEST_URL

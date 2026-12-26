@@ -336,6 +336,44 @@ def test_russian_webhook_overview_and_item_are_localized():
     assert detail.startswith("Материал 1/1\n\n")
 
 
+def test_korean_summary_uses_localized_labels_and_artifact():
+    profiles = ProfileRegistry.load(Path(__file__).resolve().parents[1] / "profiles", "tech-news")
+    item = _make_item(1)
+    _with_background_block(item, "ko", "배경", "뉴스 설명입니다.")
+    item.metadata["discussion_url"] = "https://example.com/discussion"
+
+    result = _run_async(
+        DailySummarizer(profile_names=profiles.names).generate_summary([item], "2026-04-25", 10, language="ko")
+    )
+
+    assert result.startswith("# Horizon 데일리 - 2026-04-25")
+    assert "> 수집한 콘텐츠 10건 중 중요한 소식 1건을 선별했습니다." in result
+    assert "## 기술 뉴스\n" in result
+    assert "4월 25일 08:00 · [토론](https://example.com/discussion)" in result
+    assert "**배경:** 뉴스 설명입니다." in result
+    assert "<summary>참고 링크</summary>" in result
+    assert "**태그**: `#AI`, `#News`" in result
+
+
+def test_korean_empty_summary_is_localized():
+    result = _run_async(DailySummarizer().generate_summary([], "2026-04-25", 10, language="ko"))
+
+    assert "콘텐츠 10건을 분석했지만 중요도 기준을 넘은 항목이 없습니다." in result
+    assert "오늘은 주요 소식이 없습니다." in result
+
+
+def test_korean_webhook_overview_and_item_are_localized():
+    summarizer = DailySummarizer()
+    item = _make_item(1)
+
+    overview = summarizer.generate_webhook_overview([item], "2026-04-25", 10, language="ko")
+    detail = summarizer.generate_webhook_item(item, language="ko", index=1, total=1)
+
+    assert "수집한 콘텐츠 10건 중 중요한 소식 1건을 선별했습니다." in overview
+    assert "관심 있는 주제만 골라 읽을 수 있도록" in overview
+    assert detail.startswith("소식 1/1\n\n")
+
+
 def test_generate_summary_groups_items_by_profile_with_heading_hierarchy():
     news = _make_item(1)
     blog = _make_item(2)

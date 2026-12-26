@@ -13,6 +13,7 @@ from rich.prompt import Prompt, Confirm
 from rich.table import Table
 from rich.panel import Panel
 
+from ..ai.localization import LABELS
 from ..cli.arguments import add_data_dir_arguments, add_log_level_argument
 from ..cli.logging import configure_logging
 from ..models import (
@@ -127,7 +128,7 @@ def configure_ai() -> Optional[AIConfig]:
         console.print(f"   Add it to your .env file later: {api_key_env}=your_key_here\n")
 
     languages = Prompt.ask(
-        "Output languages (comma-separated)",
+        f"Output languages (comma-separated; built-in interface text: {', '.join(LABELS)})",
         default="zh,en",
         console=console,
     )

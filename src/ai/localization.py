@@ -184,6 +184,39 @@ LABELS = {
             "3. التحقق من أن نموذج الذكاء الاصطناعي يعمل كما ينبغي\n"
         ),
     },
+    "ko": {
+        "header": "Horizon 데일리",
+        "source": "출처",
+        "background": "배경",
+        "discussion": "토론",
+        "references": "참고 링크",
+        "tags": "태그",
+        "tag_separator": ", ",
+        "block_title": "**{title}:**",
+        "selected_items": "수집한 콘텐츠 {total}건 중 중요한 소식 {selected}건을 선별했습니다.",
+        "overview_selected": "수집한 콘텐츠 {total}건 중 중요한 소식 {selected}건을 선별했습니다.",
+        "overview_details": "관심 있는 주제만 골라 읽을 수 있도록 자세한 내용은 한 건씩 나누어 보내드립니다.",
+        "item_position": "소식 {index}/{total}",
+        "published_at": "{dt.month}월 {dt.day}일 {dt:%H:%M}",
+        "collapsible_empty": "콘텐츠 {total}건을 분석했지만 중요도 기준을 넘은 항목이 없습니다.",
+        "collapsible_details": "아래 패널을 펼치면 Feishu/Lark에서 전체 브리핑을 읽을 수 있습니다.",
+        "title_daily": "Horizon {date} 데일리",
+        "title_overview": "Horizon {date} 한눈에 보기",
+        "title_collapsible": "Horizon {date} 접이식 데일리",
+        "wechat_budget_footer": "봇에게 아무 메시지나 보내면 WeChat 답장 한도가 갱신됩니다.",
+        "wechat_test_message": "# Horizon WeChat 테스트\n\n테스트 메시지입니다.",
+        "empty_analyzed": "콘텐츠 {total}건을 분석했지만 중요도 기준을 넘은 항목이 없습니다.",
+        "empty_body": (
+            "오늘은 주요 소식이 없습니다. 다음과 같은 이유일 수 있습니다.\n\n"
+            "- 구독 중인 소스에 새 소식이 적은 날\n"
+            "- 너무 높게 설정된 AI 점수 기준\n"
+            "- 부족한 정보 소스\n\n"
+            "다음 방법을 시도해 보세요.\n\n"
+            "1. 프로필의 점수 기준 낮추기\n"
+            "2. 더 다양한 정보 소스 추가하기\n"
+            "3. AI 모델이 정상적으로 작동하는지 확인하기\n"
+        ),
+    },
 }
 
 

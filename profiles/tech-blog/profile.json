@@ -4,7 +4,8 @@
   "display_names": {
     "zh": "科技博客",
     "ru": "Блоги о технологиях",
-    "ar": "المدونات التقنية"
+    "ar": "المدونات التقنية",
+    "ko": "기술 블로그"
   },
   "match": "match.md",
   "analysis": "analysis.md",

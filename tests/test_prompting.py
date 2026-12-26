@@ -54,6 +54,12 @@ def test_enrichment_prompts_name_arabic_as_the_target_language():
     )
 
 
+def test_enrichment_prompts_name_korean_as_the_target_language():
+    assert artifact_language_suffix("ko").endswith(
+        "Write the complete artifact in Korean (language tag `ko`)."
+    )
+
+
 def test_enrichment_context_uses_profile_content_budget():
     profile = PROFILES.get("tech-blog")
     item = ContentItem(

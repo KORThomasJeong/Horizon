@@ -102,6 +102,27 @@ def test_legacy_headings_and_chinese_search(tmp_path, level):
     assert search(tool, "机器人") == []
 
 
+def test_korean_search_matches_words_with_different_particles_and_tags(tmp_path):
+    (tmp_path / "horizon-2026-04-01-ko.md").write_text(
+        story("추론 프레임워크 업데이트", "메모리를 적게 쓰도록 개선했습니다.", extra="**태그**: `#양자컴퓨터`"),
+        encoding="utf-8",
+    )
+    tool = HistorySearchTool(tmp_path)
+
+    assert len(search(tool, "프레임워크의 추론")) == 1
+    assert len(search(tool, "메모리")) == 1
+    assert len(search(tool, "양자컴퓨터")) == 1
+    assert search(tool, "주식 시장") == []
+
+
+def test_korean_particles_after_latin_names_do_not_match_unrelated_news(tmp_path):
+    (tmp_path / "horizon-2026-04-01-ko.md").write_text(
+        story("Atlas가 출시됐다", "Atlas를 공개했다."), encoding="utf-8"
+    )
+
+    assert search(HistorySearchTool(tmp_path), "Zephyr가 Orion를") == []
+
+
 def test_bm25_prioritizes_specific_project_and_title(tmp_path):
     (tmp_path / "horizon-2026-04-01.md").write_text(
         story("Atlas inference", "Atlas improves batch throughput.", "https://example.com/relevant")

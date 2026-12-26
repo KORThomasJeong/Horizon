@@ -64,6 +64,23 @@ def test_configure_ai_allows_ollama_without_api_key(monkeypatch):
     assert prompt_consoles == [wizard.console] * 5
 
 
+def test_configure_ai_lists_languages_with_built_in_interface_text(monkeypatch):
+    answers = iter(["ollama", "llama3.2", "", "", "ko"])
+    prompts = []
+
+    def answer_prompt(prompt, **kwargs):
+        prompts.append(prompt)
+        return next(answers)
+
+    monkeypatch.setattr(wizard.Prompt, "ask", answer_prompt)
+    monkeypatch.setattr(wizard.console, "print", lambda *args, **kwargs: None)
+
+    config = wizard.configure_ai()
+
+    assert "en, zh, ru, ar, ko" in prompts[-1]
+    assert config.languages == ["ko"]
+
+
 def test_ai_recommendations_available_for_ollama_without_api_key():
     config = AIConfig(
         provider=AIProvider.OLLAMA,

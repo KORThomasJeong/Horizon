@@ -4,7 +4,8 @@
   "display_names": {
     "zh": "财经新闻",
     "ru": "Финансовые новости",
-    "ar": "الأخبار المالية"
+    "ar": "الأخبار المالية",
+    "ko": "금융 뉴스"
   },
   "match": "match.md",
   "analysis": "analysis.md",

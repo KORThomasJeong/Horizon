@@ -24,6 +24,8 @@ def artifact_language_suffix(language: str) -> str:
         target = "Russian (language tag `ru`)"
     elif language.lower() == "ar":
         target = "Modern Standard Arabic (language tag `ar`)"
+    elif language.lower() == "ko":
+        target = "Korean (language tag `ko`)"
     else:
         target = f"language `{language}`"
     return f"\n\n# Target language\n\nWrite the complete artifact in {target}."

@@ -5,7 +5,8 @@
     "fr": "Actualité simulation de vol",
     "zh": "飞行模拟新闻",
     "ru": "Новости авиасимуляторов",
-    "ar": "أخبار محاكاة الطيران"
+    "ar": "أخبار محاكاة الطيران",
+    "ko": "비행 시뮬레이션 뉴스"
   },
   "match": "match.md",
   "analysis": "analysis.md",

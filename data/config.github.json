@@ -8,8 +8,7 @@
     "max_tokens": 8192,
     "throttle_sec": 1,
     "languages": [
-      "zh",
-      "en"
+      "ko"
     ],
     "analysis_concurrency": 5,
     "enrichment_concurrency": 5
@@ -182,7 +181,7 @@
     "layout": "collapsible",
     "fallback_layout": "markdown",
     "languages": [
-      "zh"
+      "ko"
     ],
     "request_body": {
       "msg_type": "interactive",

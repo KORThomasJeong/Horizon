@@ -41,86 +41,58 @@
     });
   }
 
-  /** Set up EN/中文 language toggle as a page-level control */
+  var LANGUAGE_NAMES = { ko: '한국어', en: 'EN', zh: '中文', ru: 'RU', ar: 'العربية' };
+
+  /** Offer the languages this page exists in: home page sections, or a digest's translations */
   function setupLanguageToggle() {
-    // Create toggle buttons
+    var sections = {};
+    var links = {};
+    document.querySelectorAll('.lang-section').forEach(function (el) {
+      sections[el.id.replace('lang-', '')] = el;
+    });
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (el) {
+      links[el.hreflang] = el.href;
+    });
+
+    var isHome = Object.keys(sections).length > 0;
+    var languages = Object.keys(isHome ? sections : links);
+    if (languages.length < 2) return;
+    // Keep the button order stable: neighbouring posts can come in any order.
+    var order = Object.keys(LANGUAGE_NAMES);
+    function rank(lang) { return order.indexOf(lang) < 0 ? order.length : order.indexOf(lang); }
+    languages.sort(function (a, b) { return rank(a) - rank(b); });
+
     var toggle = document.createElement('div');
     toggle.className = 'lang-toggle';
-
-    var btnEn = document.createElement('button');
-    btnEn.textContent = 'EN';
-    btnEn.type = 'button';
-
-    var btnZh = document.createElement('button');
-    btnZh.textContent = '中文';
-    btnZh.type = 'button';
-
-    toggle.appendChild(btnEn);
-    toggle.appendChild(btnZh);
-
-    // Insert at top of body
+    var buttons = {};
+    languages.forEach(function (lang) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = LANGUAGE_NAMES[lang] || lang.toUpperCase();
+      button.addEventListener('click', function () {
+        try { localStorage.setItem('horizon-lang', lang); } catch (e) { /* noop */ }
+        if (isHome) show(lang);
+        else if (links[lang] !== window.location.href) window.location.href = links[lang];
+      });
+      buttons[lang] = button;
+      toggle.appendChild(button);
+    });
     document.body.insertBefore(toggle, document.body.firstChild);
 
-    // Read saved preference, default to zh
-    var saved = null;
-    try { saved = localStorage.getItem('horizon-lang'); } catch (e) { /* noop */ }
-    var currentLang = saved === 'en' ? 'en' : 'zh';
-
-    function updateButtons(lang) {
-      if (lang === 'en') {
-        btnEn.classList.add('active');
-        btnZh.classList.remove('active');
-      } else {
-        btnZh.classList.add('active');
-        btnEn.classList.remove('active');
-      }
+    function show(current) {
+      languages.forEach(function (lang) {
+        buttons[lang].classList.toggle('active', lang === current);
+        if (isHome) sections[lang].classList.toggle('hidden', lang !== current);
+      });
     }
 
-    // Index page: toggle lang-section visibility
-    var zhSection = document.getElementById('lang-zh');
-    var enSection = document.getElementById('lang-en');
-
-    function showSection(lang) {
-      if (!zhSection || !enSection) return;
-      if (lang === 'en') {
-        enSection.classList.remove('hidden');
-        zhSection.classList.add('hidden');
-      } else {
-        zhSection.classList.remove('hidden');
-        enSection.classList.add('hidden');
-      }
-    }
-
-    // Article page: redirect to the other language version
-    function switchArticleLang(lang) {
-      var path = window.location.pathname;
-      var target = null;
-      if (lang === 'en' && /-zh(?:\.html)?$/.test(path.replace(/\/$/, ''))) {
-        target = path.replace(/-zh(\.html)?$/, '-en$1').replace(/-zh\/$/, '-en/');
-      } else if (lang === 'zh' && /-en(?:\.html)?$/.test(path.replace(/\/$/, ''))) {
-        target = path.replace(/-en(\.html)?$/, '-zh$1').replace(/-en\/$/, '-zh/');
-      }
-      if (target) window.location.href = target;
-    }
-
-    function setLang(lang) {
-      currentLang = lang;
-      updateButtons(lang);
-      try { localStorage.setItem('horizon-lang', lang); } catch (e) { /* noop */ }
-      if (zhSection && enSection) {
-        showSection(lang);
-      } else {
-        switchArticleLang(lang);
-      }
-    }
-
-    btnEn.addEventListener('click', function () { setLang('en'); });
-    btnZh.addEventListener('click', function () { setLang('zh'); });
-
-    // Initialize
-    updateButtons(currentLang);
-    if (zhSection && enSection) {
-      showSection(currentLang);
+    if (isHome) {
+      var saved = null;
+      try { saved = localStorage.getItem('horizon-lang'); } catch (e) { /* noop */ }
+      show(sections[saved] ? saved : languages[0]);
+    } else {
+      // The first alternate link is always the page itself.
+      show(document.querySelector('link[rel="alternate"][hreflang]').hreflang);
     }
   }
 

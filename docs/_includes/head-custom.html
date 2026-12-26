@@ -2,8 +2,31 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌅</text></svg>">
 <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌅</text></svg>">
 <link rel="alternate" type="application/rss+xml" title="Horizon Daily RSS (All)" href="{{ '/feed.xml' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="Horizon Daily RSS (KO)" href="{{ '/feed-ko.xml' | relative_url }}">
 <link rel="alternate" type="application/atom+xml" title="Horizon Daily RSS (ZH)" href="{{ '/feed-zh.xml' | relative_url }}">
 <link rel="alternate" type="application/atom+xml" title="Horizon Daily RSS (EN)" href="{{ '/feed-en.xml' | relative_url }}">
+{%- comment -%}
+Same-day posts are neighbours, so list the other languages of a digest without scanning every post.
+horizon.js turns these links into the language buttons.
+{%- endcomment -%}
+{%- if page.lang and page.date -%}
+{%- assign day = page.date | date: "%Y-%m-%d" -%}
+{%- assign before = page.previous -%}
+{%- assign after = page.next %}
+<link rel="alternate" hreflang="{{ page.lang }}" href="{{ page.url | relative_url }}">
+{%- for step in (1..5) -%}
+{%- assign before_day = before.date | date: "%Y-%m-%d" -%}
+{%- if before and before_day == day %}
+<link rel="alternate" hreflang="{{ before.lang }}" href="{{ before.url | relative_url }}">
+{%- assign before = before.previous -%}
+{%- endif -%}
+{%- assign after_day = after.date | date: "%Y-%m-%d" -%}
+{%- if after and after_day == day %}
+<link rel="alternate" hreflang="{{ after.lang }}" href="{{ after.url | relative_url }}">
+{%- assign after = after.next -%}
+{%- endif -%}
+{%- endfor %}
+{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/horizon.css' | relative_url }}">
 <style>
 .rss-icon{opacity:.6;color:inherit;margin-left:12px;vertical-align:middle;text-decoration:none;transition:all .2s}
